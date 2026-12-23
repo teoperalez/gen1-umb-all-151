@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gen 1 UMB — All 151 Pokémon Fast Simulator Tier List & Chart</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-eyebrow">POKÉMON RED &amp; BLUE · ULTRA MINIMUM BATTLES · FAST SIMULATOR</div>
+      <h1>All 151 Pokémon — UMB Tier List &amp; Simulation Explorer</h1>
+      <p class="hero-sub">
+        13 mandatory bosses (Brock first, Champion last) · 12 Rare Candies · 4 PP Ups · Full heal between bosses ·
+        10,000 fresh trials/boss · Runs cancelled immediately if score drops to <strong>≤ 0 (Bruno Tier)</strong>.
+      </p>
+      <div id="kpi-strip" class="kpi-strip"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls-bar" aria-label="Filters and Views">
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="tierlist" role="tab" aria-selected="true">Tier List</button>
+        <button class="tab" data-tab="charts" role="tab" aria-selected="false">Charts</button>
+        <button class="tab" data-tab="table" role="tab" aria-selected="false">All 151 Table</button>
+        <button class="tab" data-tab="bruno" role="tab" aria-selected="false">Bruno Tier Walls</button>
+      </div>
+      <div class="filters">
+        <input id="search-input" type="search" placeholder="Search Pokémon or #dex..." autocomplete="off" />
+        <select id="type-filter" aria-label="Filter by type">
+          <option value="">All Types</option>
+        </select>
+        <select id="tier-filter" aria-label="Filter by tier">
+          <option value="">All Tiers</option>
+          <option value="SS">SS (≥ 97)</option>
+          <option value="S">S (95–96.99)</option>
+          <option value="A">A (88–94.99)</option>
+          <option value="B">B (78–87.99)</option>
+          <option value="C">C (70–77.99)</option>
+          <option value="D">D (60–69.99)</option>
+          <option value="E">E (50–59.99)</option>
+          <option value="F">F (40–49.99)</option>
+          <option value="Koga">Koga (30–39.99)</option>
+          <option value="Surge">Surge (0.01–29.99)</option>
+          <option value="Bruno">Bruno (≤ 0 / Failed)</option>
+        </select>
+        <select id="source-filter" aria-label="Filter by source">
+          <option value="">All Sources</option>
+          <option value="complete">Completions Only</option>
+          <option value="bruno">Bruno Tier Only</option>
+          <option value="reused">Reused Disk Sims</option>
+          <option value="fresh">Fresh All-151 Sims</option>
+        </select>
+        <button id="reset-filters" class="btn-ghost" type="button">Reset</button>
+        <button id="export-csv" class="btn-accent" type="button">Export CSV</button>
+      </div>
+      <div id="filter-status" class="filter-status"></div>
+    </section>
+
+    <section id="view-tierlist" class="view active"></section>
+    <section id="view-charts" class="view"></section>
+    <section id="view-table" class="view"></section>
+    <section id="view-bruno" class="view"></section>
+  </main>
+
+  <div id="detail-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+    <div class="modal-panel">
+      <button id="detail-close" class="modal-close" aria-label="Close detail view">&times;</button>
+      <div id="detail-content"></div>
+    </div>
+  </div>
+
+  <div id="chart-tooltip" class="chart-tooltip hidden"></div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span id="footer-meta">Loading simulation dataset...</span>
+      <span>Scoring: 100 − 1/ordinary TM − 10/broken TM − 0.1/expected reset (HMs 0 pts). Fast Simulator model only.</span>
+    </div>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
